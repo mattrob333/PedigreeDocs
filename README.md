@@ -35,6 +35,7 @@ Recommended reading order:
 15. [14-roadmap-and-operating-plan.md](14-roadmap-and-operating-plan.md)
 16. [15-discovery-questions.md](15-discovery-questions.md)
 17. [16-source-notes.md](16-source-notes.md)
+18. [17-ai-regulatory-and-assurance-map.md](17-ai-regulatory-and-assurance-map.md)
 
 ## Current Product Truth
 
@@ -79,10 +80,10 @@ Pedigree exists to answer those questions before the agent runs.
 - Marketing: messaging, category language, website copy, outbound themes.
 - Customer discovery: discovery questions and workshop structure.
 - Prompt and agent builders: prompt engineering playbook, workflow catalog, onboarding playbook.
+- Security/compliance: AI regulatory and assurance map, SOC planning, enterprise control priorities.
 
 ## Review Notes
 
 Market, pricing, and competitive strategy are working hypotheses. They are written as decision-ready starting points, not final board-approved positioning.
 
 The product boundary is deliberate: Pedigree should not overclaim runtime execution until the runtime package, telemetry loop, identity model, and enforcement integrations are actually shipped.
-
