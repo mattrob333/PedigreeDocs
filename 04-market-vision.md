@@ -32,8 +32,14 @@ The market is converging from several directions:
 - Process mining platforms are adding AI action layers.
 - Security and governance tools are trying to control AI risk after deployment.
 - Open runtimes and agent frameworks are making it easier to build agents, but harder to govern them consistently.
+- Secure agent sandboxes are becoming a practical deployment layer, where filesystem, network, credential, and provider policy can be enforced outside the prompt.
+- Always-on agents are moving from experimental demos toward enterprise products with identity, permissions, approvals, and background work.
 
 This creates a gap for a neutral upstream system that maps business accountability into agent-ready artifacts.
+
+Microsoft Scout is an important signal because it frames a new category of always-on agents that operate with their own identity, work across cloud/desktop/web, and stay inside organizational permissions, policies, and human approvals. NVIDIA's Hermes Agent plus NemoClaw/OpenShell example is an equally important signal on the open-runtime side: Hermes can run inside a sandbox where credentials are brokered, network access is policy-controlled, traces are observable, and learned skills/memory can persist across deployments.
+
+Pedigree should be ready for both directions. Some customers will want Microsoft-native agents such as Scout. Others will want open, portable agents such as Hermes deployed inside secure runtimes like NVIDIA OpenShell. Pedigree's job is to produce the governed intent, workflow, policy, and package that can travel into either world.
 
 ## The Market Opening
 
@@ -130,3 +136,15 @@ Companies will not want thousands of ungoverned agents. They will want an agent 
 
 Pedigree's bet is that the system of record for agent intent will be as important as the runtime that executes the agent.
 
+## Runtime Vision
+
+Pedigree should treat runtime choice as a deployment decision, not the core product identity.
+
+The near-term runtime vision is:
+
+1. Generate high-quality Hermes agent packages from Pedigree manifests.
+2. Deploy those Hermes agents inside secure runtime environments such as NVIDIA OpenShell or OpenShell-like sandboxes, where network policy, credential brokering, provider access, and filesystem boundaries are enforced outside the prompt.
+3. If a customer is Microsoft-first, support a Microsoft Scout-oriented path where Pedigree's manifest informs the agent's owner, delegated responsibility, approval boundaries, policy requirements, and operating context.
+4. Keep the Pedigree manifest runtime-neutral so the same responsibility and governance model can be translated into Hermes, Scout-style agents, OpenAI/Claude agents, or future enterprise agent runtimes.
+
+This matters because the market is headed toward long-running agents that operate across private data, public sources, local files, messaging channels, and business systems. Prompt-only governance will not be enough. Pedigree needs to be ready to hand its manifests to runtimes that enforce policy in code, identity, credentials, network rules, and audit trails.

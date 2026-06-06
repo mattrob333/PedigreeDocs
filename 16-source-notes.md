@@ -21,6 +21,7 @@ This document set was prepared from the current MiniPedigree product docs and im
 These sources were used to ground the market and competition sections. They should be refreshed before investor, customer, or public-facing use.
 
 - Microsoft Scout / Microsoft 365 Blog: https://www.microsoft.com/en-us/microsoft-365/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/
+- NVIDIA Hermes Agent plus NemoClaw/OpenShell technical blog: https://developer.nvidia.com/blog/deploy-self-evolving-agents-for-faster-more-secure-research-with-a-hermes-agent-and-nvidia-nemoclaw/
 - Salesforce Agentforce: https://www.salesforce.com/artificial-intelligence/agentforce/
 - ServiceNow AI Agents: https://www.servicenow.com/products/ai-agents.html
 - UiPath Agentic Automation Platform: https://www.uipath.com/platform
@@ -42,6 +43,8 @@ These should be validated through customer calls:
 - Pedigree can become the system of record for agent intent.
 - The strongest wedge is upstream agent onboarding and governance.
 - Runtime-neutral manifest export will matter more than deep lock-in to one platform.
+- Hermes agents deployed inside secure runtimes such as NVIDIA OpenShell will become an important open-runtime deployment path.
+- Microsoft Scout-style agents will become an important Microsoft-native deployment path for Microsoft 365 and Entra-centered customers.
 
 ## Claims to Avoid Until Built
 
@@ -52,6 +55,6 @@ Do not say Pedigree currently provides:
 - Production HRIS/identity sync.
 - Production runtime telemetry.
 - Production OpenShell policy enforcement.
+- Production Microsoft Scout integration.
 - Production multi-tenant enterprise admin.
 - Fully automated doc publishing without human review.
-

@@ -174,13 +174,37 @@ Pedigree should stay runtime-neutral at the manifest layer.
 Runtime adapters can translate the manifest into:
 
 - Hermes profile distributions.
+- Hermes agents deployed inside NVIDIA OpenShell or OpenShell-like secure sandboxes.
 - OpenAI agent instructions.
 - Claude project/agent instructions.
-- Microsoft-oriented setup notes.
+- Microsoft Scout-oriented setup notes and future adapter artifacts.
 - Generic agent runtime packages.
 - Future policy artifacts.
 
 This prevents lock-in and lets customers use Pedigree even if their runtime choices change.
+
+## Secure Runtime Direction
+
+The long-term architecture should assume that serious enterprise agents will need runtime enforcement outside the prompt.
+
+For Hermes-style deployments, Pedigree should aim to generate packages that can run inside a secure runtime such as NVIDIA OpenShell. The target pattern is:
+
+```text
+Pedigree manifest
+-> Hermes agent package
+-> Secure sandbox/runtime
+-> Policy-controlled network, filesystem, credentials, model/provider access
+-> Trace and audit output
+-> Pedigree runtime telemetry and lifecycle state
+```
+
+This matters because a prompt can instruct an agent not to access a system, but a secure runtime can actually block network destinations, broker credentials, restrict tools, and produce enforceable audit evidence.
+
+For Microsoft-first customers, Pedigree should also track the Microsoft Scout direction. Scout-style agents point toward always-on agents with governed identity, organization policy, approval controls, Microsoft 365 context, and background coordination. Pedigree should not claim Scout integration today, but the product should be ready to export the responsibility, authority, and approval model that a Microsoft-native agent environment would need.
+
+The strategic rule:
+
+> Pedigree defines the agent's governed intent. The runtime enforces what the agent can actually do.
 
 ## Technical Risks
 
@@ -191,6 +215,8 @@ This prevents lock-in and lets customers use Pedigree even if their runtime choi
 - Agent exports lose approval-required or blocked tasks.
 - Org Sync overwrites instead of proposing changes.
 - Shared context sync becomes noisy without curation.
+- Runtime adapters diverge and produce inconsistent authority boundaries.
+- Secure sandbox policy is treated as an afterthought instead of a first-class export target.
 
 ## Engineering Priorities
 
@@ -198,8 +224,9 @@ This prevents lock-in and lets customers use Pedigree even if their runtime choi
 2. Make Workflow Catalog enrichment first-class.
 3. Strengthen manifest/export status language.
 4. Build Hermes profile distribution export.
-5. Add audit event schema.
-6. Add RBAC and tenant foundations.
-7. Add Fireflies and context ingestion.
-8. Add runtime telemetry and lifecycle state.
-
+5. Design a Hermes-in-secure-sandbox package target for NVIDIA OpenShell or OpenShell-like runtimes.
+6. Add audit event schema.
+7. Add RBAC and tenant foundations.
+8. Add Fireflies and context ingestion.
+9. Add runtime telemetry and lifecycle state.
+10. Track Microsoft Scout-style deployment requirements for future Microsoft-native adapter work.
